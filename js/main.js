@@ -2,18 +2,29 @@
 function createProductCard(product) {
   return `
     <article class="product-card">
-      <img src="${product.image}" alt="${product.name}">
+      <a href="product.html?id=${product.id}">
+        <img src="${product.image}" alt="${product.name}">
+      </a>
+
       <div class="product-info">
         <p class="product-category">${product.category}</p>
-        <h3>${product.name}</h3>
+
+        <h3>
+          <a href="product.html?id=${product.id}">
+            ${product.name}
+          </a>
+        </h3>
+
         <p class="product-price">€${product.price.toFixed(2)}</p>
-        <button class="button add-to-cart" data-product-id="${product.id}">
-          Add to cart
-        </button>
+
+        <a class="button" href="product.html?id=${product.id}">
+          View product
+        </a>
       </div>
     </article>
   `;
 }
+
 
 const featuredContainer = document.querySelector("#featured-products");
 const allProductsContainer = document.querySelector("#all-products");
